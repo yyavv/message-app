@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply font-primary text-payne_gray-100 bg-gradient-to-br from-payne_gray-900 to-cambridge_blue-900 min-h-screen;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-ultra_violet-500 to-ultra_violet-600 hover:from-ultra_violet-600 hover:to-ultra_violet-700 text-white font-medium py-3 px-6 rounded-lg shadow-lg transform transition-all duration-200 hover:scale-105 hover:shadow-xl active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-cambridge_blue-500 hover:bg-cambridge_blue-600 text-white font-medium py-3 px-6 rounded-lg shadow-lg transform transition-all duration-200 hover:scale-105 hover:shadow-xl active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-payne_gray-300 focus:border-ultra_violet-500 focus:outline-none rounded-lg bg-white/90 backdrop-blur-sm transition-all duration-200 shadow-sm focus:shadow-lg;
+  }
+
+  .message-bubble {
+    @apply max-w-xs lg:max-w-md px-4 py-3 rounded-2xl shadow-lg backdrop-blur-sm transform transition-all duration-200 hover:scale-105;
+  }
+
+  .message-sent {
+    @apply bg-gradient-to-r from-ultra_violet-500 to-ultra_violet-600 text-white ml-auto;
+  }
+
+  .message-received {
+    @apply bg-white/90 text-payne_gray-100 mr-auto;
+  }
+
+  .chat-item {
+    @apply p-4 rounded-xl cursor-pointer transition-all duration-200 hover:bg-white/10 hover:backdrop-blur-sm hover:shadow-lg transform hover:scale-105;
+  }
+
+  .chat-item-active {
+    @apply bg-gradient-to-r from-ultra_violet-500/20 to-cambridge_blue-500/20 backdrop-blur-sm shadow-lg scale-105;
+  }
+
+  .loading-spinner {
+    @apply animate-spin rounded-full h-6 w-6 border-b-2 border-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-ultra_violet-500 to-cambridge_blue-500 bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(115, 82, 144, 0.3);
+  }
+
+  .animate-message-in {
+    animation: messageIn 0.3s ease-out;
+  }
+
+  .animate-stagger {
+    animation: stagger 0.1s ease-out;
+  }
+}
+
+@keyframes messageIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stagger {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 82, 144, 0.6);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(115, 82, 144, 0.8);
+}
